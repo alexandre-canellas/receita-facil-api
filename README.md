@@ -78,6 +78,25 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 A API estara disponivel em `http://localhost:8000`.
 
+## Executando com Docker
+
+### Build da imagem
+```bash
+docker build -t receitafacil-api .
+```
+
+### Executar o container
+```bash
+docker run -d --name receitafacil-api \
+  -p 8000:8000 \
+  -v receitafacil-data:/app/instance \
+  receitafacil-api
+```
+
+### Com Docker Compose
+O arquivo `docker-compose.yml` esta disponivel no repositorio do frontend.
+Consulte o README do frontend para instrucoes completas.
+
 ## Documentacao da API
 
 Apos iniciar, acesse a documentacao interativa:
@@ -199,6 +218,8 @@ receita-facil-api/
 │   └── services/
 │       └── themealdb.py     # Integracao com TheMealDB
 ├── instance/                # Banco SQLite (criado automaticamente)
+├── Dockerfile               # Build da imagem Docker
+├── .dockerignore            # Arquivos ignorados no build
 ├── requirements.txt
 └── README.md
 ```
