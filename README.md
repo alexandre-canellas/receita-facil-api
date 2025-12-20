@@ -274,3 +274,124 @@ receita-facil-api/
 | `categories.php` | Lista categorias |
 | `filter.php?c={categoria}` | Filtra por categoria |
 | `random.php` | Receita aleatória |
+
+## Arquitetura da API
+
+O diagrama abaixo ilustra a arquitetura interna da API ReceitaFacil:
+
+![Arquitetura da API ReceitaFacil](docs/arquitetura.png)
+
+```mermaid
+flowchart LR
+    subgraph Client["Cliente"]
+        FE["Frontend React"]
+    end
+
+    subgraph API["FastAPI Application"]
+        Main["main.py\n(App Entry)"]
+
+        subgraph Routers["Routes Layer"]
+            R1["recipes.py"]
+            R2["usuarios.py"]
+            R3["favoritos.py"]
+            R4["lista_compras.py"]
+        end
+
+        subgraph Schemas["Validation Layer"]
+            S1["usuario.py"]
+            S2["favorito.py"]
+            S3["item_compra.py"]
+        end
+
+        subgraph Models["ORM Layer"]
+            M1["Usuario"]
+            M2["ReceitaFavorita"]
+            M3["ItemCompra"]
+        end
+
+        subgraph Services["Service Layer"]
+            SV1["themealdb.py"]
+        end
+
+        DB["database.py"]
+        Config["config.py"]
+    end
+
+    subgraph Storage["Persistência"]
+        SQLite[("SQLite\nDatabase")]
+    end
+
+    subgraph External["API Externa"]
+        MealDB["TheMealDB\nAPI"]
+    end
+
+    FE -->|"HTTP/JSON"| Main
+    Main --> Routers
+    Routers --> Schemas
+    Routers --> Models
+    Routers --> Services
+    Models --> DB
+    DB --> SQLite
+    Services -->|"HTTPX"| MealDB
+    Config -.-> Main
+    Config -.-> DB
+
+    style Client fill:#e3f2fd
+    style API fill:#e8f5e9
+    style Storage fill:#fff3e0
+    style External fill:#fce4ec
+```
+
+### Fluxo de Requisição
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│                         Fluxo de Requisição                          │
+├──────────────────────────────────────────────────────────────────────┤
+│                                                                      │
+│  Cliente          API                                  Dados         │
+│     │              │                                     │           │
+│     │   Request    │                                     │           │
+│     │ ──────────── │                                     │           │
+│     │              │                                     │           │
+│     │              ▼                                     │           │
+│     │         ┌─────────┐                                │           │
+│     │         │ Router  │ ← Recebe e roteia requisição   │           │
+│     │         └────┬────┘                                │           │
+│     │              │                                     │           │
+│     │              ▼                                     │           │
+│     │         ┌─────────┐                                │           │
+│     │         │ Schema  │ ← Valida entrada (Pydantic)    │           │
+│     │         └────┬────┘                                │           │
+│     │              │                                     │           │
+│     │              ▼                                     │           │
+│     │         ┌─────────┐     ┌─────────┐               │           │
+│     │         │ Model   │ ──► │ SQLite  │ ← Dados locais │           │
+│     │         └─────────┘     └─────────┘               │           │
+│     │              │                                     │           │
+│     │              ▼                                     │           │
+│     │         ┌─────────┐     ┌─────────────┐           │           │
+│     │         │ Service │ ──► │ TheMealDB   │ ← Receitas │           │
+│     │         └────┬────┘     └─────────────┘           │           │
+│     │              │                                     │           │
+│     │              ▼                                     │           │
+│     │         ┌─────────┐                                │           │
+│     │         │ Schema  │ ← Valida saída                 │           │
+│     │         └────┬────┘                                │           │
+│     │              │                                     │           │
+│     │   Response   │                                     │           │
+│     │ ◄─────────── │                                     │           │
+│     │              │                                     │           │
+└──────────────────────────────────────────────────────────────────────┘
+```
+
+### Camadas da Aplicação
+
+| Camada | Arquivos | Responsabilidade |
+|--------|----------|------------------|
+| **Routes** | `routes/*.py` | Definição de endpoints, injeção de dependências |
+| **Schemas** | `schemas/*.py` | Validação de entrada/saída com Pydantic |
+| **Models** | `models/*.py` | Mapeamento objeto-relacional (SQLAlchemy) |
+| **Services** | `services/*.py` | Integração com APIs externas |
+| **Database** | `database.py` | Configuração de conexão e sessão |
+| **Config** | `config.py` | Variáveis de ambiente e configurações |
