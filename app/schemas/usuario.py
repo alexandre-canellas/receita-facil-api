@@ -3,18 +3,27 @@ from pydantic import BaseModel
 
 
 class UsuarioBase(BaseModel):
-    """Schema base para usuario."""
+    """
+    Schema base para usuário.
+    """
+    
     nome: str
     email: str
 
 
 class UsuarioCreate(UsuarioBase):
-    """Schema para criacao de usuario."""
+    """
+    Schema para criação de usuário.
+    """
+    
     pass
 
 
 class UsuarioResponse(UsuarioBase):
-    """Schema de resposta para usuario."""
+    """
+    Schema de resposta para usuário.
+    """
+    
     id: int
     criado_em: datetime
 

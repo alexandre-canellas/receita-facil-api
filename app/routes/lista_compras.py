@@ -16,19 +16,25 @@ router = APIRouter()
 
 
 def get_user_or_404(db: Session, user_id: int) -> Usuario:
-    """Busca usuario ou retorna 404."""
+    """
+    Busca usuário ou retorna 404.
+    """
+    
     user = db.query(Usuario).filter(Usuario.id == user_id).first()
     if not user:
-        raise HTTPException(status_code=404, detail="Usuario nao encontrado")
+        raise HTTPException(status_code=404, detail="Usuário nao encontrado")
     return user
 
 
 @router.get("/", response_model=List[ItemCompraResponse])
 def list_shopping_items(
-    user_id: int = Query(..., description="ID do usuario"),
+    user_id: int = Query(..., description="ID do usuário"),
     db: Session = Depends(get_db)
 ):
-    """Lista todos os itens da lista de compras do usuario."""
+    """
+    Lista todos os itens da lista de compras do usuário.
+    """
+    
     get_user_or_404(db, user_id)
 
     items = db.query(ItemCompra).filter(
@@ -40,7 +46,10 @@ def list_shopping_items(
 
 @router.post("/", response_model=ItemCompraResponse)
 def add_shopping_item(item: ItemCompraCreate, db: Session = Depends(get_db)):
-    """Adiciona um item a lista de compras."""
+    """
+    Adiciona um item a lista de compras.
+    """
+    
     get_user_or_404(db, item.usuario_id)
 
     db_item = ItemCompra(
@@ -63,7 +72,10 @@ def update_shopping_item(
     item_update: ItemCompraUpdate,
     db: Session = Depends(get_db)
 ):
-    """Atualiza um item da lista de compras."""
+    """
+    Atualiza um item da lista de compras.
+    """
+    
     db_item = db.query(ItemCompra).filter(ItemCompra.id == item_id).first()
 
     if not db_item:
@@ -82,7 +94,10 @@ def update_shopping_item(
 
 @router.delete("/{item_id}")
 def delete_shopping_item(item_id: int, db: Session = Depends(get_db)):
-    """Remove um item da lista de compras."""
+    """
+    Remove um item da lista de compras.
+    """
+    
     db_item = db.query(ItemCompra).filter(ItemCompra.id == item_id).first()
 
     if not db_item:
@@ -97,10 +112,13 @@ def delete_shopping_item(item_id: int, db: Session = Depends(get_db)):
 @router.post("/add-recipe/{recipe_id}")
 async def add_recipe_ingredients(
     recipe_id: str,
-    user_id: int = Query(..., description="ID do usuario"),
+    user_id: int = Query(..., description="ID do usuário"),
     db: Session = Depends(get_db)
 ):
-    """Adiciona todos os ingredientes de uma receita a lista de compras."""
+    """
+    Adiciona todos os ingredientes de uma receita a lista de compras.
+    """
+    
     get_user_or_404(db, user_id)
 
     # Busca a receita na TheMealDB
@@ -142,10 +160,13 @@ async def add_recipe_ingredients(
 
 @router.delete("/clear/")
 def clear_shopping_list(
-    user_id: int = Query(..., description="ID do usuario"),
+    user_id: int = Query(..., description="ID do usuário"),
     db: Session = Depends(get_db)
 ):
-    """Limpa toda a lista de compras do usuario."""
+    """
+    Limpa toda a lista de compras do usuário.
+    """
+    
     get_user_or_404(db, user_id)
 
     deleted_count = db.query(ItemCompra).filter(

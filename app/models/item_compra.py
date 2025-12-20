@@ -6,7 +6,9 @@ from app.database import Base
 
 
 class ItemCompra(Base):
-    """Modelo de item na lista de compras."""
+    """
+    Modelo de item na lista de compras.
+    """
 
     __tablename__ = "itens_compra"
 

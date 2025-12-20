@@ -5,7 +5,7 @@ from sqlalchemy.orm import sessionmaker
 
 from app.config import settings
 
-# Garante que o diretorio instance existe
+# Garante que o diretório instance existe
 os.makedirs("instance", exist_ok=True)
 
 # Cria o engine do SQLAlchemy
@@ -19,7 +19,7 @@ engine = create_engine(
     connect_args=connect_args
 )
 
-# Cria a sessao local
+# Cria a sessão local
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 # Base para os modelos
@@ -27,7 +27,10 @@ Base = declarative_base()
 
 
 def get_db():
-    """Dependency para obter sessao do banco de dados."""
+    """
+    Dependency para obter sessão do banco de dados.
+    """
+    
     db = SessionLocal()
     try:
         yield db
@@ -36,7 +39,10 @@ def get_db():
 
 
 def create_tables():
-    """Cria todas as tabelas no banco de dados."""
+    """
+    Cria todas as tabelas no banco de dados.
+    """
+    
     # Importa os modelos para que sejam registrados no metadata
     from app.models import Usuario, ItemCompra, ReceitaFavorita  # noqa: F401
     Base.metadata.create_all(bind=engine)

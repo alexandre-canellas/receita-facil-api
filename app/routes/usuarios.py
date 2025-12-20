@@ -11,10 +11,10 @@ router = APIRouter()
 
 @router.post("/", response_model=UsuarioResponse)
 def create_user(user: UsuarioCreate, db: Session = Depends(get_db)):
-    """Cria um novo usuario.
-
-    Retorna os dados do usuario criado.
+    """Cria um novo usuário.
+    Retorna os dados do usuário criado.
     """
+    
     db_user = Usuario(nome=user.nome, email=user.email)
 
     try:
@@ -32,21 +32,27 @@ def create_user(user: UsuarioCreate, db: Session = Depends(get_db)):
 
 @router.get("/{user_id}", response_model=UsuarioResponse)
 def get_user(user_id: int, db: Session = Depends(get_db)):
-    """Busca um usuario pelo ID."""
+    """
+    Busca um usuário pelo ID.
+    """
+
     user = db.query(Usuario).filter(Usuario.id == user_id).first()
 
     if not user:
-        raise HTTPException(status_code=404, detail="Usuario nao encontrado")
+        raise HTTPException(status_code=404, detail="Usuário nao encontrado")
 
     return user
 
 
 @router.get("/email/{email}", response_model=UsuarioResponse)
 def get_user_by_email(email: str, db: Session = Depends(get_db)):
-    """Busca um usuario pelo email."""
+    """
+    Busca um usuário pelo email.
+    """
+
     user = db.query(Usuario).filter(Usuario.email == email).first()
 
     if not user:
-        raise HTTPException(status_code=404, detail="Usuario nao encontrado")
+        raise HTTPException(status_code=404, detail="Usuário nao encontrado")
 
     return user

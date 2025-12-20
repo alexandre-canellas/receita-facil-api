@@ -6,7 +6,9 @@ from app.database import Base
 
 
 class ReceitaFavorita(Base):
-    """Modelo de receita favorita do usuario."""
+    """
+    Modelo de receita favorita do usuario.
+    """
 
     __tablename__ = "receitas_favoritas"
 

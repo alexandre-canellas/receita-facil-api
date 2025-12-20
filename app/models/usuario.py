@@ -6,7 +6,9 @@ from app.database import Base
 
 
 class Usuario(Base):
-    """Modelo de usuario do sistema."""
+    """
+    Modelo de usuário do sistema.
+    """
 
     __tablename__ = "usuarios"
 

@@ -1,6 +1,6 @@
 # ReceitaFacil API
 
-API REST para busca e gerenciamento de receitas, construida com FastAPI.
+API REST para busca e gerenciamento de receitas, construída com FastAPI.
 Permite buscar receitas, salvar favoritos e gerenciar lista de compras.
 
 ## Funcionalidades
@@ -10,13 +10,13 @@ Permite buscar receitas, salvar favoritos e gerenciar lista de compras.
 - Listar categorias de receitas
 - Filtrar receitas por categoria
 - Obter detalhes de receitas com ingredientes
-- Obter receita aleatoria (Receita do Dia)
+- Obter receita aleatória (Receita do Dia)
 
 ### Favoritos
 - Adicionar receitas aos favoritos
 - Listar receitas favoritas
 - Remover receitas dos favoritos
-- Verificar se uma receita e favorita
+- Verificar se uma receita é favorita
 
 ### Lista de Compras
 - Adicionar itens manualmente
@@ -25,16 +25,16 @@ Permite buscar receitas, salvar favoritos e gerenciar lista de compras.
 - Remover itens da lista
 - Limpar lista completa
 
-### Usuarios
-- Criar usuario
-- Buscar usuario por ID ou email
+### Usuários
+- Criar usuário
+- Buscar usuário por ID ou email
 
 ## Tecnologias
 
 - **Framework**: FastAPI
 - **Banco de Dados**: SQLite com SQLAlchemy
 - **Cliente HTTP**: HTTPX
-- **Validacao**: Pydantic
+- **Validação**: Pydantic
 - **Fonte de Dados**: [TheMealDB](https://www.themealdb.com/api.php)
 
 ## Requisitos
@@ -44,7 +44,7 @@ Permite buscar receitas, salvar favoritos e gerenciar lista de compras.
 
 ## Instalacao
 
-1. Clone o repositorio:
+1. Clone o repositório:
 ```bash
 git clone https://github.com/alexandre-canellas/receita-facil-api.git
 cd receita-facil-api
@@ -58,12 +58,12 @@ source venv/bin/activate  # Linux/Mac
 venv\Scripts\activate     # Windows
 ```
 
-3. Instale as dependencias:
+3. Instale as dependências:
 ```bash
 pip install -r requirements.txt
 ```
 
-4. (Opcional) Crie um arquivo `.env` para configuracao personalizada:
+4. (Opcional) Crie um arquivo `.env` para configuração personalizada:
 ```env
 DATABASE_URL=sqlite:///./instance/database.db
 DEBUG=False
@@ -76,7 +76,7 @@ Inicie o servidor de desenvolvimento:
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
 
-A API estara disponivel em `http://localhost:8000`.
+A API estara disponível em `http://localhost:8000`.
 
 ## Executando com Docker
 
@@ -94,12 +94,12 @@ docker run -d --name receitafacil-api \
 ```
 
 ### Com Docker Compose
-O arquivo `docker-compose.yml` esta disponivel no repositorio do frontend.
-Consulte o README do frontend para instrucoes completas.
+O arquivo `docker-compose.yml` esta disponível no repositório do frontend.
+Consulte o README do frontend para instruções completas.
 
-## Documentacao da API
+## Documentação da API
 
-Apos iniciar, acesse a documentacao interativa:
+Após iniciar, acesse a documentação interativa:
 - **Swagger UI**: http://localhost:8000/docs
 - **ReDoc**: http://localhost:8000/redoc
 
@@ -107,34 +107,34 @@ Apos iniciar, acesse a documentacao interativa:
 
 ### Health Check
 
-| Metodo | Endpoint | Descricao |
+| Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| GET | `/` | Informacoes da API |
-| GET | `/health` | Verificacao de saude |
+| GET | `/` | Informações da API |
+| GET | `/health` | Health Check da API |
 
 ### Receitas
 
-| Metodo | Endpoint | Descricao |
+| Método | Endpoint | Descrição |
 |--------|----------|-----------|
 | GET | `/recipes/search?name={termo}` | Buscar receitas por nome |
 | GET | `/recipes/categories` | Listar todas as categorias |
 | GET | `/recipes/category/{nome}` | Listar receitas por categoria |
-| GET | `/recipes/random` | Obter receita aleatoria |
+| GET | `/recipes/random` | Obter receita aleatória |
 | GET | `/recipes/{id}` | Obter detalhes da receita por ID |
 
-### Usuarios
+### Usuários
 
-| Metodo | Endpoint | Descricao |
+| Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| POST | `/users/` | Criar novo usuario |
-| GET | `/users/{id}` | Buscar usuario por ID |
-| GET | `/users/email/{email}` | Buscar usuario por email |
+| POST | `/users/` | Criar novo usuário |
+| GET | `/users/{id}` | Buscar usuário por ID |
+| GET | `/users/email/{email}` | Buscar usuário por email |
 
 ### Favoritos
 
-| Metodo | Endpoint | Descricao |
+| Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| GET | `/favorites/?user_id={id}` | Listar favoritos do usuario |
+| GET | `/favorites/?user_id={id}` | Listar favoritos do usuário |
 | POST | `/favorites/` | Adicionar receita aos favoritos |
 | DELETE | `/favorites/{id}` | Remover favorito por ID |
 | GET | `/favorites/check/{recipe_id}?user_id={id}` | Verificar se receita e favorita |
@@ -142,7 +142,7 @@ Apos iniciar, acesse a documentacao interativa:
 
 ### Lista de Compras
 
-| Metodo | Endpoint | Descricao |
+| Método | Endpoint | Descrição |
 |--------|----------|-----------|
 | GET | `/shopping-list/?user_id={id}` | Listar itens da lista |
 | POST | `/shopping-list/` | Adicionar item a lista |
@@ -151,14 +151,14 @@ Apos iniciar, acesse a documentacao interativa:
 | POST | `/shopping-list/add-recipe/{recipe_id}?user_id={id}` | Adicionar ingredientes de uma receita |
 | DELETE | `/shopping-list/clear/?user_id={id}` | Limpar lista completa |
 
-## Exemplos de Requisicoes
+## Exemplos de Requisições
 
 ### Buscar receitas
 ```bash
 curl "http://localhost:8000/recipes/search?name=chicken"
 ```
 
-### Criar usuario
+### Criar usuário
 ```bash
 curl -X POST "http://localhost:8000/users/" \
   -H "Content-Type: application/json" \
@@ -196,30 +196,30 @@ curl -X PUT "http://localhost:8000/shopping-list/1" \
 receita-facil-api/
 ├── app/
 │   ├── __init__.py
-│   ├── main.py              # Aplicacao FastAPI
-│   ├── config.py            # Configuracoes
-│   ├── database.py          # Configuracao do banco de dados
+│   ├── main.py                       # Aplicação FastAPI
+│   ├── config.py                     # Configurações
+│   ├── database.py                   # Configuração do banco de dados
 │   ├── models/
 │   │   ├── __init__.py
-│   │   ├── usuario.py       # Modelo de usuario
-│   │   ├── favorito.py      # Modelo de favoritos
-│   │   └── item_compra.py   # Modelo de lista de compras
+│   │   ├── usuario.py                # Modelo de usuário
+│   │   ├── favorito.py               # Modelo de favoritos
+│   │   └── item_compra.py            # Modelo de lista de compras
 │   ├── schemas/
 │   │   ├── __init__.py
-│   │   ├── usuario.py       # Schemas de usuario
-│   │   ├── favorito.py      # Schemas de favoritos
-│   │   └── item_compra.py   # Schemas de lista de compras
+│   │   ├── usuario.py                # Schemas de usuário
+│   │   ├── favorito.py               # Schemas de favoritos
+│   │   └── item_compra.py            # Schemas de lista de compras
 │   ├── routes/
 │   │   ├── __init__.py
-│   │   ├── recipes.py       # Endpoints de receitas
-│   │   ├── usuarios.py      # Endpoints de usuarios
-│   │   ├── favoritos.py     # Endpoints de favoritos
-│   │   └── lista_compras.py # Endpoints de lista de compras
+│   │   ├── recipes.py                # Endpoints de receitas
+│   │   ├── usuarios.py               # Endpoints de usuários
+│   │   ├── favoritos.py              # Endpoints de favoritos
+│   │   └── lista_compras.py          # Endpoints de lista de compras
 │   └── services/
-│       └── themealdb.py     # Integracao com TheMealDB
-├── instance/                # Banco SQLite (criado automaticamente)
-├── Dockerfile               # Build da imagem Docker
-├── .dockerignore            # Arquivos ignorados no build
+│       └── themealdb.py              # Integração com TheMealDB
+├── instance/                         # Banco SQLite (criado automaticamente)
+├── Dockerfile                        # Build da imagem Docker
+├── .dockerignore                     # Arquivos ignorados no build
 ├── requirements.txt
 └── README.md
 ```
@@ -227,34 +227,34 @@ receita-facil-api/
 ## Modelos de Dados
 
 ### Usuario
-| Campo | Tipo | Descricao |
+| Campo | Tipo | Descrição |
 |-------|------|-----------|
 | id | Integer | ID unico |
-| nome | String | Nome do usuario |
-| email | String | Email unico |
-| criado_em | DateTime | Data de criacao |
+| nome | String | Nome do usuário |
+| email | String | Email único |
+| criado_em | DateTime | Data de criação |
 
 ### ReceitaFavorita
-| Campo | Tipo | Descricao |
+| Campo | Tipo | Descrição |
 |-------|------|-----------|
 | id | Integer | ID unico |
-| usuario_id | Integer | ID do usuario |
+| usuario_id | Integer | ID do usuário |
 | receita_id_externa | String | ID da receita no TheMealDB |
 | nome_receita | String | Nome da receita |
 | imagem_url | String | URL da imagem |
 | categoria | String | Categoria da receita |
-| adicionado_em | DateTime | Data de adicao |
+| adicionado_em | DateTime | Data de adição |
 
 ### ItemCompra
-| Campo | Tipo | Descricao |
+| Campo | Tipo | Descrição |
 |-------|------|-----------|
 | id | Integer | ID unico |
-| usuario_id | Integer | ID do usuario |
+| usuario_id | Integer | ID do usuário |
 | ingrediente | String | Nome do ingrediente |
 | quantidade | String | Quantidade |
 | comprado | Boolean | Status de comprado |
 | receita_origem | String | Receita de origem |
-| criado_em | DateTime | Data de criacao |
+| criado_em | DateTime | Data de criação |
 
 ## API Externa - TheMealDB
 
@@ -267,14 +267,10 @@ receita-facil-api/
 
 ### Endpoints Utilizados
 
-| Endpoint | Descricao |
+| Endpoint | Descrição |
 |----------|-----------|
 | `search.php?s={nome}` | Busca por nome |
 | `lookup.php?i={id}` | Busca por ID |
 | `categories.php` | Lista categorias |
 | `filter.php?c={categoria}` | Filtra por categoria |
-| `random.php` | Receita aleatoria |
-
-## Licenca
-
-MIT
+| `random.php` | Receita aleatória |

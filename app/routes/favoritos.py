@@ -11,19 +11,25 @@ router = APIRouter()
 
 
 def get_user_or_404(db: Session, user_id: int) -> Usuario:
-    """Busca usuario ou retorna 404."""
+    """
+    Busca usuário ou retorna 404.
+    """
+    
     user = db.query(Usuario).filter(Usuario.id == user_id).first()
     if not user:
-        raise HTTPException(status_code=404, detail="Usuario nao encontrado")
+        raise HTTPException(status_code=404, detail="Usuário nao encontrado")
     return user
 
 
 @router.get("/", response_model=List[FavoritoResponse])
 def list_favorites(
-    user_id: int = Query(..., description="ID do usuario"),
+    user_id: int = Query(..., description="ID do usuário"),
     db: Session = Depends(get_db)
 ):
-    """Lista todas as receitas favoritas do usuario."""
+    """
+    Lista todas as receitas favoritas do usuário.
+    """
+    
     get_user_or_404(db, user_id)
 
     favorites = db.query(ReceitaFavorita).filter(
@@ -36,9 +42,9 @@ def list_favorites(
 @router.post("/", response_model=FavoritoResponse)
 def add_favorite(favorito: FavoritoCreate, db: Session = Depends(get_db)):
     """Adiciona uma receita aos favoritos.
-
-    Retorna erro se a receita ja estiver nos favoritos.
+    Retorna erro se a receita já estiver nos favoritos.
     """
+    
     get_user_or_404(db, favorito.usuario_id)
 
     # Verifica se ja existe nos favoritos
@@ -50,7 +56,7 @@ def add_favorite(favorito: FavoritoCreate, db: Session = Depends(get_db)):
     if existing:
         raise HTTPException(
             status_code=400,
-            detail="Receita ja esta nos favoritos"
+            detail="Receita já está nos favoritos"
         )
 
     db_favorito = ReceitaFavorita(
@@ -70,13 +76,16 @@ def add_favorite(favorito: FavoritoCreate, db: Session = Depends(get_db)):
 
 @router.delete("/{favorito_id}")
 def remove_favorite(favorito_id: int, db: Session = Depends(get_db)):
-    """Remove uma receita dos favoritos."""
+    """
+    Remove uma receita dos favoritos.
+    """
+   
     favorito = db.query(ReceitaFavorita).filter(
         ReceitaFavorita.id == favorito_id
     ).first()
 
     if not favorito:
-        raise HTTPException(status_code=404, detail="Favorito nao encontrado")
+        raise HTTPException(status_code=404, detail="Favorito não encontrado")
 
     db.delete(favorito)
     db.commit()
@@ -87,10 +96,13 @@ def remove_favorite(favorito_id: int, db: Session = Depends(get_db)):
 @router.get("/check/{recipe_id}")
 def check_favorite(
     recipe_id: str,
-    user_id: int = Query(..., description="ID do usuario"),
+    user_id: int = Query(..., description="ID do usuário"),
     db: Session = Depends(get_db)
 ):
-    """Verifica se uma receita esta nos favoritos do usuario."""
+    """
+    Verifica se uma receita está nos favoritos do usuário.
+    """
+    
     favorito = db.query(ReceitaFavorita).filter(
         ReceitaFavorita.usuario_id == user_id,
         ReceitaFavorita.receita_id_externa == recipe_id
@@ -105,17 +117,20 @@ def check_favorite(
 @router.delete("/recipe/{recipe_id}")
 def remove_favorite_by_recipe(
     recipe_id: str,
-    user_id: int = Query(..., description="ID do usuario"),
+    user_id: int = Query(..., description="ID do usuário"),
     db: Session = Depends(get_db)
 ):
-    """Remove uma receita dos favoritos pelo ID da receita externa."""
+    """
+    Remove uma receita dos favoritos pelo ID da receita externa.
+    """
+    
     favorito = db.query(ReceitaFavorita).filter(
         ReceitaFavorita.usuario_id == user_id,
         ReceitaFavorita.receita_id_externa == recipe_id
     ).first()
 
     if not favorito:
-        raise HTTPException(status_code=404, detail="Receita nao esta nos favoritos")
+        raise HTTPException(status_code=404, detail="Receita nao está nos favoritos")
 
     db.delete(favorito)
     db.commit()

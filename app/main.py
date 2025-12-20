@@ -8,17 +8,17 @@ from app.routes import usuarios
 from app.routes import lista_compras
 from app.routes import favoritos
 
-# Cria a instancia do FastAPI
+# Cria a instância do FastAPI
 app = FastAPI(
     title=settings.APP_NAME,
     version=settings.APP_VERSION,
     description="API para busca de receitas e gerenciamento de favoritos e lista de compras"
 )
 
-# Configura CORS para permitir requisicoes do frontend
+# Configura CORS para permitir requisições do frontend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Em producao, especificar origens permitidas
+    allow_origins=["*"],  # Em produção, especificar origens permitidas
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -36,7 +36,10 @@ app.include_router(favoritos.router, prefix="/favorites", tags=["Favorites"])
 
 @app.get("/", tags=["Health"])
 async def root():
-    """Endpoint raiz para verificar se a API esta funcionando."""
+    """
+    Endpoint raiz para verificar se a API está funcionando.
+    """
+    
     return {
         "message": "ReceitaFacil API",
         "version": settings.APP_VERSION,
@@ -46,5 +49,8 @@ async def root():
 
 @app.get("/health", tags=["Health"])
 async def health_check():
-    """Endpoint de health check."""
+    """
+    Endpoint de health check.
+    """
+    
     return {"status": "healthy"}
