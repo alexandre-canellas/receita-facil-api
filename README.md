@@ -275,9 +275,9 @@ receita-facil-api/
 | `filter.php?c={categoria}` | Filtra por categoria |
 | `random.php` | Receita aleatória |
 
-## Arquitetura da API
+## Arquitetura da Aplicação
 
-O diagrama abaixo ilustra a arquitetura interna da API ReceitaFacil:
+O diagrama abaixo ilustra a arquitetura completa da aplicação ReceitaFacil:
 
 ![Arquitetura da API ReceitaFacil](docs/arquitetura.png)
 
