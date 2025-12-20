@@ -1,11 +1,11 @@
 from datetime import datetime
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel
 
 
 class UsuarioBase(BaseModel):
     """Schema base para usuario."""
     nome: str
-    email: EmailStr
+    email: str
 
 
 class UsuarioCreate(UsuarioBase):
