@@ -37,4 +37,6 @@ def get_db():
 
 def create_tables():
     """Cria todas as tabelas no banco de dados."""
+    # Importa os modelos para que sejam registrados no metadata
+    from app.models import Usuario, ItemCompra, ReceitaFavorita  # noqa: F401
     Base.metadata.create_all(bind=engine)

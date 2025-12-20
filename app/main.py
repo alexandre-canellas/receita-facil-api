@@ -2,7 +2,11 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.database import create_tables
 from app.routes import recipes
+from app.routes import usuarios
+from app.routes import lista_compras
+from app.routes import favoritos
 
 # Cria a instancia do FastAPI
 app = FastAPI(
@@ -20,8 +24,14 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Cria as tabelas do banco de dados
+create_tables()
+
 # Inclui os routers
 app.include_router(recipes.router, prefix="/recipes", tags=["Recipes"])
+app.include_router(usuarios.router, prefix="/users", tags=["Users"])
+app.include_router(lista_compras.router, prefix="/shopping-list", tags=["Shopping List"])
+app.include_router(favoritos.router, prefix="/favorites", tags=["Favorites"])
 
 
 @app.get("/", tags=["Health"])
